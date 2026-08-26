@@ -69,7 +69,7 @@ public:
    * @param host The host IP to listen on
    * @param port The port to listen on
    */
-  void listen(std::string host, int port) { http.listen(host, port); }
+  bool listen(std::string host, int port) { return http.listen(host, port); }
 };
 
 /**
