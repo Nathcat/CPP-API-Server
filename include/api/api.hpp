@@ -12,6 +12,12 @@
 
 namespace nathcat {
 namespace api {
+namespace util {
+/**
+ * @brief Read the contents of a file into a string
+ */
+std::string read_file(std::string);
+} // namespace util
 
 typedef void (*HandlerFunc)(const httplib::Request &, httplib::Response &);
 

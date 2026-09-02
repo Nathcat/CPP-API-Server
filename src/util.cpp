@@ -3,7 +3,9 @@
 #include "jdbc/cppconn/resultset.h"
 #include <api/api.hpp>
 #include <api/sql.hpp>
+#include <fstream>
 #include <regex>
+#include <sstream>
 
 bool nathcat::sqlwrapper::util::isMemberOfGroup(
     std::unique_ptr<sql::Connection> &db, int user, int group) {
@@ -58,4 +60,13 @@ std::string nathcat::api::get_cookie(const httplib::Request &req,
   } else {
     return "";
   }
+}
+
+std::string nathcat::api::util::read_file(std::string path) {
+  std::ifstream f(path);
+  std::stringstream s;
+  s << f.rdbuf();
+
+  f.close();
+  return s.str();
 }
