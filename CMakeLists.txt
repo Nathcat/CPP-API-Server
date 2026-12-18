@@ -11,11 +11,27 @@ add_library(apiserver STATIC
   src/util.cpp
 )
 
+target_sources(apiserver
+  PUBLIC
+    FILE_SET HEADERS
+    BASE_DIRS include
+    FILES
+      include/api/api.hpp
+      include/api/sql.hpp
+      include/logging/logging.hpp
+)
+
 target_include_directories(apiserver PUBLIC
   include
 )
 
 target_link_libraries(apiserver PRIVATE
   mysql::concpp
+)
+
+install(
+  TARGETS apiserver
+
+  FILE_SET HEADERS
 )
 

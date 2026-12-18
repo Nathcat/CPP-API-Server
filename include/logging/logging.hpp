@@ -11,9 +11,9 @@ class Logger {
 public:
   const std::string name;
 
-  Logger(std::string name) : name(name) {};
+  inline Logger(std::string name) : name(name) {};
 
-  void operator<<(std::string msg) {
+  inline void operator<<(std::string msg) {
     std::cout << name << " - (" << std::this_thread::get_id() << ") $ " << msg
               << std::endl;
   }
