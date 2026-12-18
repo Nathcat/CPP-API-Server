@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.28.3)
 
 project(apiserver)
 
-add_subdirectory(libs)
+find_package(mysql-concpp REQUIRED)
 
 add_library(apiserver STATIC
   src/Server.cpp
@@ -12,16 +12,9 @@ add_library(apiserver STATIC
 
 target_include_directories(apiserver PUBLIC
   include
-  libs/mysql/include
-  libs/httplib
 )
 
-target_link_directories(apiserver PUBLIC
-  libs/mysql/lib64
-)
-
-target_link_libraries(apiserver PUBLIC
-  httplib
-  mysqlcppconn
+target_link_libraries(apiserver PRIVATE
+  mysql::concpp
 )
 

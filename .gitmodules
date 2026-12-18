@@ -1,3 +1,0 @@
-[submodule "libs/httplib"]
-	path = libs/httplib
-	url = https://github.com/yhirose/cpp-httplib
